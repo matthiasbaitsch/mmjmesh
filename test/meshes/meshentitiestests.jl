@@ -28,7 +28,7 @@
     @test gdim(Face{3}) == 3
     @test gdim(Solid{3}) == 3
 
-    @test nnodes(Node) == 0
+    @test nnodes(Node) == 1
     @test nnodes(Edge{2,3}) == 3
     @test nnodes(Face{3,4}) == 4
 
@@ -44,6 +44,10 @@
     @test coordinates(n5) == [0.9, 1.0]
     @test coordinate(n5, 1) == 0.9
     @test coordinate(n5, 2) == 1.0
+    @test nnodes(n5) == 1
+    @test nodeindices(n5) == [5]
+    @test nodes(n5) |> indices == [5]
+    @test node(n5, 1) == n5
 
 
     # -------------------------------------------------------------------------------------------------
@@ -72,7 +76,11 @@
     @test nnodes(f1) == 4
     @test nodes(f1) |> indices == [1, 2, 5, 4]
     @test edges(f1) |> indices == [1, 2, 3, 4]
-    @test faces(f1) |> indices == [3]
+    @test nodeindices(f1) == [1, 2, 5, 4]
+    @test edgeindices(f1) == [1, 2, 3, 4]
+    @test faces(f1) |> indices == [1]
+    @test faceindices(f1) == [1]
+    @test nfaces(f1) == 1
     @test coordinates(f1) == [0.0 1.0 0.9 0.1; 0.0 0.1 1.0 0.9]
     @test coordinates(f1, 1) == [0.0; 0.0]
     @test coordinates(f1, 2) == [1.0; 0.1]
@@ -81,6 +89,7 @@
     f3 = face(m, 3)
     @test nnodes(f3) == 3
     @test nodes(f3) |> indices == [2, 6, 5]
+    @test nodeindices(f3) == [2, 6, 5]
     @test coordinates(f3) == [1.0 1.9 0.9; 0.1 0.9 1.0]
     @test coordinates(f3, 1) == [1.0, 0.1]
     @test coordinates(f3, 2) == [1.9, 0.9]
@@ -163,6 +172,8 @@
     m = Mesh(4.0, 2.0, 4)
     @test edges(m, [2, 3, 4, 9]) |> nodes |> indices == [1, 2, 4, 6, 7, 9]
     @test edges(m, [2, 3, 4, 9]) |> faces |> indices == [1, 2, 3, 4, 5]
+    @test edges(m, [2, 3, 4, 9]) |> nodeindices == [1, 2, 4, 6, 7, 9]
+    @test edges(m, [2, 3, 4, 9]) |> faceindices == [1, 2, 3, 4, 5]
 
 
     # -------------------------------------------------------------------------------------------------
@@ -170,6 +181,7 @@
     # -------------------------------------------------------------------------------------------------
 
     m = Mesh(4.0, 2.0, 4)
-    @test sum(index(e) for e = entities(face(m, 3))) == 70
+    f = face(m, 3)
+    @test sum(index(e) for e = entities(f)) == sum(nodeindices(f)) + sum(edgeindices(f)) + 3
 
 end

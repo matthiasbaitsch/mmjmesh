@@ -12,13 +12,13 @@ end
 function MeshEntity(
     mesh::Mesh{DT,DG}, pdim::Integer, idx::Integer, g=GeometricObjectI{DT,DG}
 ) where {DT,DG}
-    nn = nlinks(mesh.topology, pdim, 0, idx)
+    nn = pdim == 0 ? 1 : nlinks(mesh.topology, pdim, 0, idx)
     me = MeshEntity{pdim,DG,nn,g}(mesh, idx)
     return me
 end
 
 # Short names
-const Node{DG} = MeshEntity{0,DG,0}
+const Node{DG} = MeshEntity{0,DG,1}
 const Edge{DG,NN} = MeshEntity{1,DG,NN}
 const Face{DG,NN} = MeshEntity{2,DG,NN}
 const Solid{DG,NN} = MeshEntity{3,DG,NN}
@@ -30,19 +30,18 @@ MMJMesh.gdim(::Type{<:MeshEntity{DT,DG}}) where {DT,DG} = DG
 MMJMesh.gdim(me::MeshEntity) = gdim(typeof(me))
 MMJMesh.id(me::MeshEntity{DT}) where {DT} = MMJMesh.id(me.mesh.topology, DT, me.index)
 
-nnodes(::Type{<:Node}) = 0
+nnodes(::Type{<:Node}) = 1
 nnodes(::Type{<:MeshEntity{DT,DG,NN}}) where {DT,DG,NN} = NN
 nnodes(me::MeshEntity) = nnodes(typeof(me))
 
 geometrytype(::MeshEntity{DT,DG,NN,G}) where {DT,DG,NN,G} = G
 
 index(me::MeshEntity) = me.index
-index(me::MeshEntity{DT}, pdim::Integer, i::Integer) where {DT} =
-    links(me.mesh.topology, DT, pdim)[me.index][i]
+index(me::MeshEntity, pdim::Integer, i::Integer) = indices(me, pdim)[i]
 indices(me::MeshEntity{DT}, pdim::Integer) where {DT} =
-    links(me.mesh.topology, DT, pdim)[me.index]
+    pdim == DT ? [me.index] : links(me.mesh.topology, DT, pdim)[me.index]
 nentities(me::MeshEntity{DT}, pdim::Integer) where {DT} =
-    nlinks(me.mesh.topology, DT, pdim, me.index)
+    pdim == DT ? 1 : nlinks(me.mesh.topology, DT, pdim, me.index)
 
 entity(me::MeshEntity, pdim::Int, idx::Int) = entity(me.mesh, pdim, index(me, pdim, idx))
 entities(me::MeshEntity, pdim::Integer) = MeshEntityList{pdim}(me.mesh, indices(me, pdim))
