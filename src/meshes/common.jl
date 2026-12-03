@@ -17,6 +17,7 @@ edges(o, args...; kwargs...) = entities(o, 1, args...; kwargs...)
 faces(o, args...; kwargs...) = entities(o, 2, args...; kwargs...)
 solids(o, args...; kwargs...) = entities(o, 3, args...; kwargs...)
 
+nodeindex(o, args...) = index(o, 0, args...)
 nodeindices(o, args...; kwargs...) = indices(o, 0, args...; kwargs...)
 edgeindices(o, args...; kwargs...) = indices(o, 1, args...; kwargs...)
 faceindices(o, args...; kwargs...) = indices(o, 2, args...; kwargs...)
