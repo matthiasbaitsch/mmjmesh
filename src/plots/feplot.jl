@@ -87,16 +87,9 @@ function _bounds(K::Union{DomainSets.Rectangle,DomainSets.EuclideanUnitSimplex{2
     return minimum(xs), maximum(xs), minimum(ys), maximum(ys)
 end
 
-function feconf()
-    return scene -> begin
-        xmin, xmax, ymin, ymax = _bounds(scene.plot.element[].K)
-        g = 0.15 * max(xmax - xmin, ymax - ymin)
-        ax = scene.axis
-        ax.aspect = Makie.DataAspect()
-        Makie.xlims!(ax, xmin - g, xmax + g)
-        Makie.ylims!(ax, ymin - g, ymax + g)
-        Makie.hidedecorations!(ax)
-        Makie.hidespines!(ax)
-        return scene
-    end
+# Default attributes for an axis created by feplot
+function Makie.preferred_axis_attributes(::Type{Makie.Axis}, ::FEPlot, element)
+    xmin, xmax, ymin, ymax = _bounds(element.K)
+    g = 0.15 * max(xmax - xmin, ymax - ymin)
+    return (; BLANK_AXIS..., limits=(xmin - g, xmax + g, ymin - g, ymax + g))
 end

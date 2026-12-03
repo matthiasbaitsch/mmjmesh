@@ -10,7 +10,7 @@ import GLMakie
 import CairoMakie
 
 using LinearAlgebra: ⋅
-using CairoMakie: Figure, Axis, Axis3, scatter!, lines, lines!, DataAspect, hidespines!, hidedecorations!
+using CairoMakie: Figure, Axis, Axis3, scatter!, lines, lines!
 
 using MMJMesh
 using MMJMesh.Gmsh
@@ -25,12 +25,5 @@ using MMJMesh.Mathematics
 CairoMakie.activate!()
 CairoMakie.set_theme!(CairoMakie.theme_minimal())
 CairoMakie.update_theme!(colormap=:jet)
-
-function make_axis(f)
-    ax = Axis(f, aspect=DataAspect())
-    hidespines!(ax)
-    hidedecorations!(ax)
-    ax
-end
 
 meshpath(m) = joinpath(@__DIR__(), "../../data/gmsh", m);

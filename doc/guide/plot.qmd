@@ -18,14 +18,14 @@ import MMJMesh.Plots: approximationerror, sampleadaptive
 
 ```{julia}
 m = Mesh(0 .. 4, 20)
-mplot(m) |> mconf()
+mplot(m)
 ```
 
 Nodes hidden if too many.
 
 ```{julia}
 m = Mesh(0 .. 4, 60)
-mplot(m) |> mconf()
+mplot(m)
 ```
 
 One value per node
@@ -88,7 +88,7 @@ print("Links...")
 Default color
 
 ```{julia}
-mplot(m, edgesvisible=true, edgecolor=:hotpink) |> mconf()
+mplot(m, edgesvisible=true, edgecolor=:hotpink)
 ```
 
 Colors for nodes
@@ -122,7 +122,7 @@ print("Links (1, 2):")
 Default color
 
 ```{julia}
-mplot(m, edgesvisible=true) |> mconf()
+mplot(m, edgesvisible=true)
 ```
 
 Colors for nodes
@@ -254,12 +254,9 @@ u1 = [-c[2, :] c[1, :]]'
 u2 = reshape(u1, :)
 
 fig = Figure()
-make_axis(fig[1, 1])
-mplot!(m, u1)
-make_axis(fig[2, 1])
-mplot!(m, u2)
-make_axis(fig[3, 1])
-mplot!(m, rand(nelements(m)), u2, uscale=4/30) 
+mplot(fig[1, 1], m, u1)
+mplot(fig[2, 1], m, u2)
+mplot(fig[3, 1], m, rand(nelements(m)), u2, uscale=4/30)
 fig
 ```
 

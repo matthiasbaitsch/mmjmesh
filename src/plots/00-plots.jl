@@ -24,7 +24,7 @@ using MMJMesh.Topologies
 using MMJMesh.Mathematics
 
 # Exports
-export mplot, mconf, feplot, feconf, fplot, fplot3d, vplot
+export mplot, mconf, feplot, fplot, fplot3d, vplot
 
 # Parts
 include("helperfunctions.jl")

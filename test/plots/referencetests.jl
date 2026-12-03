@@ -43,17 +43,17 @@
     # -------------------------------------------------------------------------------------------------
 
     m = Mesh(0 .. 4, 60)
-    @test_reference ref("m1d-001.png") mplot(Mesh(0 .. 4, 20)) |> mconf() by = BY
-    @test_reference ref("m1d-002.png") mplot(m) |> mconf() by = BY
+    @test_reference ref("m1d-001.png") mplot(Mesh(0 .. 4, 20)) by = BY
+    @test_reference ref("m1d-002.png") mplot(m) by = BY
     @test_reference ref("m1d-003.png") mplot(m, -1.1 .+ 2.6 * rand(nnodes(m))) |> mconf() by = BY
     @test_reference ref("m1d-004.png") mplot(m, -1.1 .+ 2.2 * rand(nedges(m))) |> mconf() by = BY
     @test_reference ref("m1d-005.png") mplot(m, -1.1 .+ 2.2 * rand(2, nedges(m))) |> mconf() by = BY
     @test_reference ref("m1d-006.png") mplot(m, -1.1 .+ 2.2 * rand(2, nedges(m)),
-        lineplotfacescolor=:gray50, lineplotoutlinescolor=:hotpink) |> mconf() by = BY
+        lineplotfacescolor=:gray50, lineplotoutlinescolor=:hotpink) by = BY
 
     definegroup!(:g1, m, 1, 5:30)
     definegroup!(:g3, m, 1, 20:40)
-    @test_reference ref("m1d-007.png") mplot(m) |> mconf() by = BY
+    @test_reference ref("m1d-007.png") mplot(m) by = BY
 
     # -------------------------------------------------------------------------------------------------
     # 2D meshes
@@ -62,14 +62,14 @@
     # Quadrilaterals
     a = 80
     m = Mesh((0 .. 9.0) × (0 .. 4.5), 2a, a)
-    @test_reference ref("m2d-001.png") mplot(m, edgesvisible=true, edgecolor=:hotpink) |> mconf() by = BY
+    @test_reference ref("m2d-001.png") mplot(m, edgesvisible=true, edgecolor=:hotpink) by = BY
     @test_reference ref("m2d-002.png") mplot(m, 4.1 * (rand(nnodes(m)) .- 0.25)) |> mconf() by = BY
     @test_reference ref("m2d-003.png") mplot(m, 4.1 * (rand(nfaces(m)) .- 0.25)) |> mconf() by = BY
 
     # Triangles
     a = 20
     m = Mesh((0 .. 9.0) × (0 .. 4.5), 2a, a, meshtype=TRIANGLE)
-    @test_reference ref("m2d-004.png") mplot(m, edgesvisible=true) |> mconf() by = BY
+    @test_reference ref("m2d-004.png") mplot(m, edgesvisible=true) by = BY
     @test_reference ref("m2d-005.png") mplot(m, 4.1 * (rand(nnodes(m)) .- 0.25)) |> mconf() by = BY
     @test_reference ref("m2d-006.png") mplot(m, 4.1 * (rand(nfaces(m)) .- 0.25)) |> mconf() by = BY
 
@@ -90,7 +90,7 @@
     x = coordinates(m)
     bn = m.groups[:boundarynodes]
     cm.scatter!(p.axis, x[:, bn], color=:magenta)
-    @test_reference ref("m2d-008.png") p |> mconf() by = BY
+    @test_reference ref("m2d-008.png") p by = BY
 
     # Face groups
     a = 5
@@ -99,8 +99,8 @@
     definegroup!(:g2, m, 2, [5, 6, 7, 8, 22, 33])
     definegroup!(:g3, m, 2, [34])
 
-    @test_reference ref("m2d-009.png") mplot(m) |> mconf() by = BY
-    @test_reference ref("m2d-010.png") mplot(m, facecolor=:orange) |> mconf() by = BY
+    @test_reference ref("m2d-009.png") mplot(m) by = BY
+    @test_reference ref("m2d-010.png") mplot(m, facecolor=:orange) by = BY
 
     # Edge groups
     a = 5
@@ -109,20 +109,20 @@
     definegroup!(:g2, m, 1, 8:16)
     definegroup!(:g3, m, 1, 62:71)
 
-    @test_reference ref("m2d-011.png") mplot(m) |> mconf() by = BY
-    @test_reference ref("m2d-012.png") mplot(m, featureedgecolor=:orange) |> mconf() by = BY
+    @test_reference ref("m2d-011.png") mplot(m) by = BY
+    @test_reference ref("m2d-012.png") mplot(m, featureedgecolor=:orange) by = BY
 
     # Gmesh meshes with groups
     m = Mesh(meshpath("advanced.msh"))
-    @test_reference ref("m2d-013.png") mplot(m) |> mconf() by = BY
+    @test_reference ref("m2d-013.png") mplot(m) by = BY
     m = Mesh(meshpath("complex-g1.msh"))
-    @test_reference ref("m2d-014.png") mplot(m) |> mconf() by = BY
+    @test_reference ref("m2d-014.png") mplot(m) by = BY
 
     # Gmesh with nodes on edge group
     m = Mesh(meshpath("multi_lambda.msh"))
-    p = mplot(m, edgesvisible=true) |> mconf()
+    p = mplot(m, edgesvisible=true)
     cm.scatter!(p.axis, coordinates(m)[:, m.groups[:ΓD0]])
-    @test_reference ref("m2d-015.png") p |> mconf() by = BY
+    @test_reference ref("m2d-015.png") p by = BY
     @test_reference ref("m2d-016.png") mplot(m, rand(nnodes(m))) |> mconf() by = BY
 
     # Here are 3D plots
@@ -238,15 +238,14 @@
 
     cm.activate!()
     fig = cm.Figure(size=(700, 700))
-    cm.Axis(fig)
-    feplot(fig[1, 1], makeelement(:lagrange, IHat, k=1)) |> feconf()
-    feplot(fig[1, 2], makeelement(:lagrange, IHat, k=3)) |> feconf()
-    feplot(fig[2, 1], makeelement(:hermite, IHat)) |> feconf()
-    feplot(fig[2, 2], makeelement(:lagrange, QHat, k=1)) |> feconf()
-    feplot(fig[3, 1], makeelement(:lagrange, QHat, k=2)) |> feconf()
-    feplot(fig[3, 2], makeelement(:serendipity, QHat, k=2)) |> feconf()
-    feplot(fig[4, 1], makeelement(:hermite, QHat, conforming=true)) |> feconf()
-    feplot(fig[4, 2], makeelement(:hermite, QHat, conforming=false)) |> feconf()
+    feplot(fig[1, 1], makeelement(:lagrange, IHat, k=1))
+    feplot(fig[1, 2], makeelement(:lagrange, IHat, k=3))
+    feplot(fig[2, 1], makeelement(:hermite, IHat))
+    feplot(fig[2, 2], makeelement(:lagrange, QHat, k=1))
+    feplot(fig[3, 1], makeelement(:lagrange, QHat, k=2))
+    feplot(fig[3, 2], makeelement(:serendipity, QHat, k=2))
+    feplot(fig[4, 1], makeelement(:hermite, QHat, conforming=true))
+    feplot(fig[4, 2], makeelement(:hermite, QHat, conforming=false))
     @test_reference ref("fe-01.png") fig by = BY
 
 end

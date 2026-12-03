@@ -19,7 +19,7 @@ In the simplest case, a 1D mesh is defined by parameter bounds and the number of
 
 ```{julia}
 m = Mesh(0 .. 8, 4)
-mplot(m) |> mconf()
+mplot(m)
 ```
 
 Elements of the mesh can be easily processed in a loop:
@@ -83,7 +83,7 @@ Furthermore, 1D meshes can be created with a parametric function
 ```{julia}
 u(t) = [t; 0.3 * sin(π * t)]
 m = Mesh(0 .. 5, 60, gmap = u)
-mplot(m) |> mconf()
+mplot(m)
 ```
 
 ## Demo for 2D meshes
@@ -93,7 +93,7 @@ Create mesh on rectangular grid
 ```{julia}
 a = 80
 m = Mesh((0 .. 9.0) × (0 .. 4.5), 2a, a)
-mplot(m) |> mconf()
+mplot(m)
 ```
 
 Mesh with coordinate transformation
@@ -101,12 +101,12 @@ Mesh with coordinate transformation
 ```{julia}
 cartesianfrompolar(x) = x[1] * [cos(x[2]), sin(x[2])]
 m = Mesh((1 .. 2) × (0 .. (3 / 2)π), 10, 70, gmap=cartesianfrompolar)
-mplot(m, edgesvisible=true) |> mconf()
+mplot(m, edgesvisible=true)
 ```
 
 Read mesh from Gmsh
 
 ```{julia}
 m = Mesh(meshpath("advanced.msh"))
-mplot(m) |> mconf()
+mplot(m)
 ```

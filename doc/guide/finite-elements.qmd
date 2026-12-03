@@ -130,17 +130,16 @@ fplot(φs)
 
 ```{julia}
 fig = Figure(size=(700, 875))
-Axis(fig)
-feplot(fig[1, 1], makeelement(:lagrange, IHat, k=1)) |> feconf()
-feplot(fig[1, 2], makeelement(:lagrange, IHat, k=3)) |> feconf()
-feplot(fig[2, 1], makeelement(:hermite, IHat)) |> feconf()
-feplot(fig[2, 2], makeelement(:lagrange, QHat, k=1)) |> feconf()
-feplot(fig[3, 1], makeelement(:lagrange, QHat, k=2)) |> feconf()
-feplot(fig[3, 2], makeelement(:serendipity, QHat, k=2)) |> feconf()
-feplot(fig[4, 1], makeelement(:lagrange, THat, k=1)) |> feconf()
-feplot(fig[4, 2], makeelement(:lagrange, THat, k=2)) |> feconf()
-feplot(fig[5, 1], makeelement(:hermite, QHat, conforming=true)) |> feconf()
-feplot(fig[5, 2], makeelement(:hermite, QHat, conforming=false)) |> feconf()
+feplot(fig[1, 1], makeelement(:lagrange, IHat, k=1))
+feplot(fig[1, 2], makeelement(:lagrange, IHat, k=3))
+feplot(fig[2, 1], makeelement(:hermite, IHat))
+feplot(fig[2, 2], makeelement(:lagrange, QHat, k=1))
+feplot(fig[3, 1], makeelement(:lagrange, QHat, k=2))
+feplot(fig[3, 2], makeelement(:serendipity, QHat, k=2))
+feplot(fig[4, 1], makeelement(:lagrange, THat, k=1))
+feplot(fig[4, 2], makeelement(:lagrange, THat, k=2))
+feplot(fig[5, 1], makeelement(:hermite, QHat, conforming=true))
+feplot(fig[5, 2], makeelement(:hermite, QHat, conforming=false))
 fig
 ```
 

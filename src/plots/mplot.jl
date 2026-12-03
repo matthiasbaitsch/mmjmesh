@@ -5,6 +5,19 @@ const DEFAULT_FACE_COLORCOMPONENT = 3
 const DEFAULT_FACE_COLOR = :seashell2
 const DEFAULT_FACE_COLORMAP_GROUPS = :Pastel1_9
 
+# Axis with equal scaling, no decorations and no spines
+const BLANK_AXIS = (
+    aspect=Makie.DataAspect(),
+    xlabelvisible=false, ylabelvisible=false,
+    xticklabelsvisible=false, yticklabelsvisible=false,
+    xticksvisible=false, yticksvisible=false,
+    xgridvisible=false, ygridvisible=false,
+    xminorgridvisible=false, yminorgridvisible=false,
+    xminorticksvisible=false, yminorticksvisible=false,
+    leftspinevisible=false, rightspinevisible=false,
+    topspinevisible=false, bottomspinevisible=false,
+)
+
 
 # -------------------------------------------------------------------------------------------------
 # Recipe
@@ -139,28 +152,25 @@ end
 # Plot configuration
 # -------------------------------------------------------------------------------------------------
 
-function mconf(; colorbar=true, dataaspect=true, blank=true, title="")
-    return scene -> begin
-        ax = scene.axis
-        if dataaspect
-            ax.aspect = Makie.DataAspect()
-        end
-        if blank
-            Makie.hidedecorations!(ax)
-            Makie.hidespines!(ax)
-        end
-        if colorbar && !scene.plot.groupsforcolors[]
-            p = _find_plot_with_colormap(scene.plot.plots)
-            if !isnothing(p) &&
-               !isnothing(Makie.extract_colormap_recursive(p)) &&
-               !(p isa Makie.Lines)
-                Makie.Colorbar(scene.figure[1, 2], p)
-            end
+# Default attributes for an axis created by mplot
+Makie.preferred_axis_attributes(::Type{Makie.Axis}, ::MPlot) = BLANK_AXIS
+
+# Colormap of the face mesh showing the scalars, used by `Colorbar(f[1, 2], plot)`
+function Makie.extract_colormap(plot::MPlot)
+    isnothing(plot.scalars[]) && return nothing
+    i = findfirst(p -> p isa Makie.Mesh, plot.plots)
+    return isnothing(i) ? nothing : Makie.extract_colormap(plot.plots[i])
+end
+
+function mconf(; colorbar=true, title="")
+    return fap -> begin
+        if colorbar && !isnothing(Makie.extract_colormap(fap.plot))
+            Makie.Colorbar(fap.figure[1, 2], fap.plot)
         end
         if title != ""
-            ax.title = title
+            fap.axis.title = title
         end
-        return scene
+        return fap
     end
 end
 
@@ -182,7 +192,6 @@ function _configure!(plot::MPlot)
     end
 
     # Shorthand
-    havegroups = false
     havescalars = !isnothing(plot.scalars[])
     havevectors = !isnothing(plot.vectors[])
 
@@ -233,7 +242,6 @@ function _configure!(plot::MPlot)
         _setifundefined(plot, :lineplotvisible, havescalars)
 
         if plot.groupsforcolors[] && hasgroups(mesh, d=1) && !havescalars
-            havegroups = true
             _setifundefined(plot, :edgecolor, :groups)
         end
     end
@@ -255,11 +263,9 @@ function _configure!(plot::MPlot)
         else
             if plot.groupsforcolors[]
                 if hasgroups(mesh, d=1)
-                    havegroups = true
                     _setifundefined(plot, :featureedgecolor, :groups)
                 end
                 if hasgroups(mesh, d=2)
-                    havegroups = true
                     _setifundefined(plot, :facecolor, :groups)
                     _setifundefined(plot, :facecolormap, DEFAULT_FACE_COLORMAP_GROUPS)
                 end
@@ -273,7 +279,6 @@ function _configure!(plot::MPlot)
     end
 
     # Apply default values
-    plot.groupsforcolors = havegroups
     _setifundefined(plot, :nodesvisible, nnodes(mesh) <= 50)
     _setifundefined(plot, :edgecolor, Makie.theme(:linecolor)[])
     _setifundefined(plot, :featureedgecolor, Makie.theme(:linecolor)[])
@@ -521,17 +526,5 @@ function _faceplotfunction(plot::MPlot)
     if edgesvisible
         Makie.lines!(plot, _collectlines(lpedges)..., color=edgecolor, linewidth=edgelinewidth)
     end
-end
-
-
-# -------------------------------------------------------------------------------------------------
-# Configure
-# -------------------------------------------------------------------------------------------------
-
-function _find_plot_with_colormap(plots)
-    for p = plots
-        !isnothing(Makie.extract_colormap_recursive(p)) && return p
-    end
-    return nothing
 end
 
