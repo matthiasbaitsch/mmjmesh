@@ -34,7 +34,17 @@ function _retrieve_entitydata(e::MeshEntity, v::AbstractVector)
     if nnodes(e.mesh) == length(v)
         return v[indices(e, 0)]
     end
-    
+
+end
+
+function _retrieve_entitydata(e::MeshEntity, v::AbstractMatrix)
+
+    # Columns belong to nodes of entity
+    if nnodes(e.mesh) == size(v, 2)
+        return v[:, indices(e, 0)]
+    end
+
+    return v
 end
 
 

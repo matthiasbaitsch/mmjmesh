@@ -299,6 +299,10 @@ _plotlineplot(plot::MPlot) =
 _plotlineplot(plot::MPlot, mesh::Mesh, values::AbstractVecOrMat{<:Real}) =
     _plotlineplot(plot, mesh, _tofunctions(mesh, values))
 
+# Version for post data
+_plotlineplot(plot::MPlot, mesh::Mesh, name::Symbol) =
+    _plotlineplot(plot, mesh, [data(e, :post)(e, name) for e = edges(mesh)])
+
 # Version for functions
 function _plotlineplot(plot::MPlot, mesh::Mesh, functions::AbstractVector{<:FunctionRToR{IHat}})
 
