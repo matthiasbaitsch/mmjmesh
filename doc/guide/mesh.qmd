@@ -352,3 +352,14 @@ println("Values of element 1: ", data(element(m, 1), :a))
 println(" Mean for element 1: ", mean(data(element(m, 1), :a)))
 ```
 
+A vector of length `nc * nnodes(m)` provides `nc` values for each node, ordered node by node. This is the layout of a solution vector with `nc` degrees of freedom per node. A node gets its `nc` values, an element the values of its nodes in degree of freedom order. Use `Dataset(pdim, v, nc)` to specify the association explicitly, for instance for several values per element.
+
+```{julia}
+m = Mesh(:quadtri)
+uHat = 1:12
+setdata!(m, :u, uHat)
+println(" Nodes of element 2: ", indices(nodes(element(m, 2))))
+println("   Values of node 3: ", data(node(m, 3), :u))
+println("Values of element 2: ", data(element(m, 2), :u))
+```
+

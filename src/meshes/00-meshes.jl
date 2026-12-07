@@ -46,6 +46,9 @@ export definegroup!, group, groupids, edim
 export ngroups, groupnames, hasgroups
 export groupname, groupnames
 
+## data.jl
+export Dataset
+
 ## data-implementation.jl
 export setdata!, hasdata, data
 

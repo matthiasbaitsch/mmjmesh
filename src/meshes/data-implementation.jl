@@ -1,7 +1,18 @@
 
 function setdata!(m::Mesh, id::Symbol, value)
-    m.data.meshdata[id] = value
+    m.data.meshdata[id] = _todataset(m, value)
     nothing
+end
+
+_todataset(::Mesh, value) = value
+_todataset(::Mesh, ds::Dataset{T,1}) where {T} = ds
+
+function _todataset(m::Mesh, v::AbstractVector)
+    nn = nnodes(m)
+    length(v) == nn && return Dataset(0, v)
+    length(v) == nelements(m) && return Dataset(pdim(m), v)
+    length(v) > nn && length(v) % nn == 0 && return Dataset(0, v, length(v) ÷ nn)
+    return v
 end
 
 function setdata!(g::Group, id::Symbol, value)
@@ -23,29 +34,11 @@ hasdata(o, id::Symbol) = !isnothing(data(o, id))
 
 _retrieve_entitydata(::MeshEntity, v) = v
 
-function _retrieve_entitydata(e::MeshEntity, v::AbstractVector)
+_retrieve_entitydata(e::MeshEntity, ds::Dataset{T,1}) where {T} =
+    pdim(e) == ds.pdim ? ds.values[index(e)] : ds.values[indices(e, ds.pdim)]
 
-    # Data corresponds to entity
-    if nentities(e.mesh, pdim(e)) == length(v)
-        return v[index(e)]
-    end
-
-    # Assume data belongs to nodes of entity
-    if nnodes(e.mesh) == length(v)
-        return v[indices(e, 0)]
-    end
-
-end
-
-function _retrieve_entitydata(e::MeshEntity, v::AbstractMatrix)
-
-    # Columns belong to nodes of entity
-    if nnodes(e.mesh) == size(v, 2)
-        return v[:, indices(e, 0)]
-    end
-
-    return v
-end
+_retrieve_entitydata(e::MeshEntity, ds::Dataset{T,2}) where {T} =
+    vec(ds.values[:, indices(e, ds.pdim)])
 
 
 function data(e::MeshEntity, id::Symbol)

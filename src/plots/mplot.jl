@@ -371,7 +371,7 @@ function _plotfaces(plot::MPlot)
     nodecoordinates = plot.nodecoordinates[]
 
     # Test if we have data and overall color
-    haveData = color isa Vector
+    haveData = color isa AbstractVector
 
     # Helpers
     coords = nodecoordinates.(nodes(mesh), plot.uscale[])
