@@ -13,7 +13,6 @@
     using MMJMesh.Meshes
     using MMJMesh.Utilities
     using MMJMesh.Mathematics
-    using MMJMesh.Plots.Symbols.Structural2D
 
     cm.activate!()
 

@@ -34,6 +34,8 @@ Makie.@recipe MPlot (mesh, scalars_raw, vectors) begin
     nodesize = @inherit markersize
     "Function or array to move nodes TODO."
     nodewarp = automatic
+    "Data key of node symbols, drawn for values with a `symbolfor` method."
+    nodesymbols = :constraint
 
     # Edges
     "Edges visible."
@@ -133,6 +135,7 @@ function Makie.plot!(plot::MPlot)
     plot.edgesvisible[] && _plotedges(plot, false)
     plot.featureedgesvisible[] && _plotedges(plot, true)
     plot.nodesvisible[] && _plotnodes(plot)
+    !isnothing(plot.nodesymbols[]) && _plotnodesymbols(plot)
 
     if !isnan(plot.uscale[])
         Makie.text!(
@@ -475,6 +478,30 @@ function _plotnodes(plot::MPlot)
     Makie.scatter!(
         plot, x, color=plot.nodecolor, markersize=plot.nodesize
     )
+end
+
+_haskey(d, key) =
+    haskey(d.meshdata, key) ||
+    any(k -> first(k) == key, keys(d.groupdata)) ||
+    any(k -> first(k) == key, keys(d.entitydata))
+
+function _plotnodesymbols(plot::MPlot)
+    mesh = plot.mesh[]
+    key = plot.nodesymbols[]
+    _haskey(mesh.data, key) || return
+
+    # Directions from node to the other ends of connected edges
+    directions(n) = [coordinates(e, 1) + coordinates(e, 2) - 2 * coordinates(n) for e = entities(n, 1)]
+
+    sc = Symbols.SymbolCollection()
+    for n = nodes(mesh)
+        o = data(n, key)
+        if !isnothing(o) && !isnothing(Symbols.symbolfor(o))
+            x = plot.nodecoordinates[](n, plot.uscale[])
+            Symbols.addsymbol!(sc, o, x, directions(n))
+        end
+    end
+    Symbols.drawsymbols!(plot, sc)
 end
 
 function _faceplotfunction(plot::MPlot)
