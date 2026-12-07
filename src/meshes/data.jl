@@ -11,7 +11,7 @@
 
 1. `setdata!(group(m, :bar), :foo, 99)` sets property `:foo` for all mesh entities in group `:bar` to `99`
 
-1. `setdata!(node(m, 1), :foo, 99)` sets property `:foo` for node 1 to `99`
+1. `setdata!(node(m, 1), :foo, 99)` sets property `:foo` for node 1 to `99`, `setdata!(nodes(m, [1, 2]), :foo, 99)` for nodes 1 and 2
 
 If a property is specified on two or more levels, the most specific level is selected.
 

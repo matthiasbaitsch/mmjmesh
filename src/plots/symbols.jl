@@ -6,7 +6,7 @@ using LinearAlgebra
 using MMJMesh
 using MMJMesh.MMJBase
 
-export PSymbol, SymbolCollection, symbolfor, stylefor, drawsymbols!, addsymbol!, drawsymbols!
+export PSymbol, SymbolCollection, addsymbol!, drawsymbols!
 
 
 # -------------------------------------------------------------------------------------------------
@@ -27,17 +27,20 @@ function _bestindex(ads::RealVecVec, sds::RealVecVec)
 end
 
 
-struct PSymbol{T}
+"""
+    PSymbol(marker, directions, angles, style=Dict())
+
+Plot symbol drawn with `marker` rotated by one of the `angles`, the one whose entry in
+`directions` fits the actual directions best. The `style` holds attributes for `scatter!`.
+"""
+struct PSymbol
     marker
     directions::RealVecVec
     angles::RealVec
+    style::Dict{Symbol,Any}
 end
 
-represents(::Type{PSymbol{T}}) where {T} = T
-represents(s::PSymbol) = represents(typeof(s))
-
-function symbolfor(o) end
-function stylefor(o) end
+PSymbol(marker, directions, angles) = PSymbol(marker, directions, angles, Dict{Symbol,Any}())
 
 
 # -------------------------------------------------------------------------------------------------
@@ -55,8 +58,7 @@ end
 const SymbolCollection = Dict{PSymbol,PlacementList}
 
 
-function addsymbol!(sps::SymbolCollection, object, position::RealVec, directions::RealVecVec)
-    s = symbolfor(object)
+function addsymbol!(sps::SymbolCollection, s::PSymbol, position::RealVec, directions::RealVecVec)
     !haskey(sps, s) && (sps[s] = PlacementList())
     sp = sps[s]
     push!(sp.points, position)
@@ -71,7 +73,7 @@ function drawsymbols!(ax, sps::SymbolCollection)
                 ax,
                 placements.points |> tomatrix;
                 marker=symbol.marker,
-                rotation=placements.angles, stylefor(represents(symbol))...
+                rotation=placements.angles, symbol.style...
             )
         end
     end

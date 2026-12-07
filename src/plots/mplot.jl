@@ -34,8 +34,8 @@ Makie.@recipe MPlot (mesh, scalars_raw, vectors) begin
     nodesize = @inherit markersize
     "Function or array to move nodes TODO."
     nodewarp = automatic
-    "Data key of node symbols, drawn for values with a `symbolfor` method."
-    nodesymbols = :constraint
+    "Data key of the node symbol provider, a function `n -> PSymbol` or `nothing`."
+    nodesymbols = :nodesymbol
 
     # Edges
     "Edges visible."
@@ -495,10 +495,11 @@ function _plotnodesymbols(plot::MPlot)
 
     sc = Symbols.SymbolCollection()
     for n = nodes(mesh)
-        o = data(n, key)
-        if !isnothing(o) && !isnothing(Symbols.symbolfor(o))
+        provider = data(n, key)
+        s = isnothing(provider) ? nothing : provider(n)
+        if !isnothing(s)
             x = plot.nodecoordinates[](n, plot.uscale[])
-            Symbols.addsymbol!(sc, o, x, directions(n))
+            Symbols.addsymbol!(sc, s, x, directions(n))
         end
     end
     Symbols.drawsymbols!(plot, sc)

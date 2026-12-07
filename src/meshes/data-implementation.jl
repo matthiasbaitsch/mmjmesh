@@ -25,6 +25,8 @@ function setdata!(e::MeshEntity, id::Symbol, value)
     nothing
 end
 
+setdata!(es::AbstractVector{<:MeshEntity}, id::Symbol, value) = foreach(e -> setdata!(e, id, value), es)
+
 data(m::Mesh, id::Symbol) = m.data.meshdata[id]
 
 data(g::Group, id::Symbol) = g.mesh.data.groupdata[Pair(id, name(g))]
