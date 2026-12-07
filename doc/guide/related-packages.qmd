@@ -1,4 +1,6 @@
-# Discussion: Functions as first-class objects
+# Related packages
+
+## Functions as first-class objects
 
 Notes from a design discussion about `AbstractMapping{DT,CT,D}` in
 `src/mathematics/mappings.jl`. Question: does a Julia package already exist
@@ -7,7 +9,7 @@ domain/codomain, algebra, composition, differentiation)? Result: no single
 package covers this; the need keeps getting solved per-domain. Below are the
 closest matches found.
 
-## Closest structural match: `AbstractAlgebra.jl` Map interface
+### Closest structural match: `AbstractAlgebra.jl` Map interface
 
 <https://nemocas.github.io/AbstractAlgebra.jl/stable/map_interface/>
 
@@ -30,7 +32,7 @@ here are returned by methods, not encoded as a value baked into the type.
 Independent precedent for dropping the domain-restriction type parameter in
 favor of a `domain(m)` method with a fallback derived from `DT`.
 
-## Linear and general operators
+### Linear and general operators
 
 - **LinearMaps.jl** — <https://github.com/JuliaLinearAlgebra/LinearMaps.jl>
   Wraps a function as a lazy linear operator (`LinearMap(f, n)`). Supports
@@ -44,7 +46,7 @@ favor of a `domain(m)` method with a fallback derived from `DT`.
 - **FunctionOperators.jl** — <https://juliapackages.com/p/functionoperators>
   Same spirit, used in MRI image reconstruction.
 
-## Geometric transformations
+### Geometric transformations
 
 - **CoordinateTransformations.jl** —
   <https://github.com/JuliaGeometry/CoordinateTransformations.jl>
@@ -55,14 +57,14 @@ favor of a `domain(m)` method with a fallback derived from `DT`.
   `surface!(ga, lonmin..lonmax, latmin..latmax, field)`. MMJMesh already
   depends on IntervalSets.jl for the same pattern.
 
-## Domain algebra
+### Domain algebra
 
 - **DomainSets.jl** — <https://github.com/JuliaApproximation/DomainSets.jl>
   (already an MMJMesh dependency). Abstract `Domain{T}` with
   union/intersect/product/membership, plus its own minimal internal `Map`
   for domain transformations.
 
-## Numeric / approximate function algebra
+### Numeric / approximate function algebra
 
 - **ApproxFun.jl** — functions represented via basis expansion
   (Chebyshev/Fourier), full algebra (`+`, `*`, `'`, `∫`), domain-aware via
@@ -76,7 +78,7 @@ favor of a `domain(m)` method with a fallback derived from `DT`.
   objects, done well" is achievable once the representation is narrowed
   (here: local polynomial expansion) rather than fully general.
 
-## Prior community discussion
+### Prior community discussion
 
 ["Package for mathematical functions?"](https://discourse.julialang.org/t/package-for-mathematical-functions/32861)
 — Julia Discourse, ~2019. Same question asked before. Chris Rackauckas
@@ -85,7 +87,7 @@ calls it "a little unwieldy"; Lazy.jl comes up as the fallback for
 exact-but-unstructured closures. No answer covers
 domain-awareness + exactness + generality together.
 
-## Takeaway
+### Takeaway
 
 No package combines: typed domain/codomain, exact (not floating-point
 approximate) algebra, and general (not linear-only, not local-expansion-only)
@@ -94,3 +96,38 @@ in the gap on purpose, scoped to what FE basis construction needs — same
 conclusion as `DynamicPolynomials.jl`/`MultivariatePolynomials.jl` occupying
 the "real polynomial type" gap that `Symbolics.jl` leaves open (see
 `mpolynomials.jl`).
+
+## Meshes and mesh data
+
+Notes from a design discussion about `Dataset` in `src/meshes/data.jl`. Question: is there a package similar to MMJMesh, and how do other packages associate data with mesh entities? Result: several packages cover parts, none combines topology, groups, hierarchical data, function algebra and plotting with a focus on teaching.
+
+### Association by array length: PyVista
+
+<https://docs.pyvista.org>
+
+The shortcut `mesh['name'] = array` assigns the array to point data if its length equals the number of points, otherwise to cell data if it equals the number of cells, and raises an error otherwise. Points are checked first, so they win if both numbers are equal. Field data has to be set explicitly, according to a comment in the source because it "could be a point of confusion for new users".
+
+`setdata!` on the mesh level guesses in the same way and order. Instead of raising an error, it stores non-matching data as is, since mesh data also holds parameters and functions.
+
+### Association by rank: GeoTables.jl
+
+<https://github.com/JuliaEarth/GeoTables.jl>
+
+`GeoTable(domain; vtable, etable)` attaches one table of values to the vertices and one to the elements of a domain. Internally, values are stored per rank, `0` for vertices and `paramdim(domain)` for elements. This is the same idea as the `pdim` of a `Dataset`.
+
+### Topology and groups
+
+- **Meshes.jl** — <https://github.com/JuliaGeometry/Meshes.jl> Topological relations between ranks (boundary, coboundary, adjacency) and Makie recipes. Focus on geostatistics, no groups, no function spaces.
+- **Gridap.jl** — <https://github.com/gridap/Gridap.jl> `GridTopology` with entities of all dimensions, `FaceLabeling` with tags per dimension, which correspond to groups. Full FE framework, abstract and demanding for students.
+- **Ferrite.jl** — <https://github.com/Ferrite-FEM/Ferrite.jl> Cell, facet and node sets as groups, `DofHandler` with named fields. Minimal mesh, focus on assembly.
+- **DOLFINx** — <https://github.com/FEniCS/dolfinx> Connectivity between entities of dimensions `d0` and `d1` created on demand, close to `links(topology, d0, d1)`. `MeshTags` mark entities of one dimension.
+
+### Data on entities, sets and the mesh: MOAB
+
+<https://web.cels.anl.gov/projects/sigma/docs/moab/classmoab_1_1MeshTag.html>
+
+C++ library where tags attach data to entities, to entity sets and to the mesh itself, the latter with a default value. This corresponds to the three levels entity, group and mesh of `Data`, but without the lookup from entity over group to mesh.
+
+### Takeaway
+
+The data model of MMJMesh combines both precedents: guessing by array length as in PyVista, so that `setdata!(m, :u, uHat)` works for students without further knowledge, and explicit association by dimension as in GeoTables.jl through `Dataset(pdim, v, nc)` for developers. The lookup from entity over group to mesh has no direct counterpart in the packages above.
