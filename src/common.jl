@@ -36,7 +36,7 @@ function coordinate end
     coordinates(o, s)
     coordinates(o, s, c)
 
-Returns coordinates of `o`.
+Returns coordinates of `o`. For a mesh, `s` selects the nodes (an index, a vector of indices, a group name or `:` for all nodes) and `c` the component, e.g. `coordinates(m, :, 1)` for the x-coordinates of all nodes.
 """
 function coordinates end
 

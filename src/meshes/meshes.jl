@@ -70,6 +70,7 @@ MMJMesh.coordinates(m::Mesh, indices::IntegerVec) = m.geometry.points.coordinate
 MMJMesh.coordinates(m::Mesh, g::Symbol, c::Integer) = m.geometry.points.coordinates[c, nodeindices(m, g)]
 MMJMesh.coordinates(m::Mesh, index::Integer, c::Integer) = m.geometry.points.coordinates[c, index]
 MMJMesh.coordinates(m::Mesh, indices::IntegerVec, c::Integer) = m.geometry.points.coordinates[c, indices]
+MMJMesh.coordinates(m::Mesh, ::Colon, c::Integer) = m.geometry.points.coordinates[c, nodeindices(m)]
 
 
 # -------------------------------------------------------------------------------------------------
