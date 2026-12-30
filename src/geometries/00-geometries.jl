@@ -8,7 +8,7 @@ using LinearAlgebra
 using MMJMesh
 using MMJMesh.MMJBase
 using MMJMesh.Mathematics
-import MMJMesh: coordinate, coordinates
+import MMJMesh: coordinates
 
 # Exports
 ## geometricobject.jl

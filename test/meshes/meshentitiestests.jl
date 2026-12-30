@@ -42,8 +42,9 @@
     @test gdim(n5) == 2
     @test nedges(n5) == 3
     @test coordinates(n5) == [0.9, 1.0]
-    @test coordinate(n5, 1) == 0.9
-    @test coordinate(n5, 2) == 1.0
+    @test coordinates(n5, 1) == 0.9
+    @test coordinates(n5, 2) == 1.0
+    @test coordinates(n5, :) == coordinates(n5)
     @test nnodes(n5) == 1
     @test nodeindices(n5) == [5]
     @test nodes(n5) |> indices == [5]
@@ -114,6 +115,14 @@
     @test phi(1, 1) == coordinates(f, 3)
     @test phi(-1, 1) == coordinates(f, 4)
 
+    # Center
+    @test center(n) == coordinates(n)
+    @test center(edge(m, 1)) == [0.5, 0.0]
+    @test center(f) == [2.5, 1.0]
+    @test center(geometry(n)) == center(n)
+    @test center(geometry(f)) == center(f)
+    @test center(f) ≈ phi(0, 0)
+
 
     # -------------------------------------------------------------------------------------------------
     # Access to parts
@@ -140,6 +149,30 @@
     m = Mesh(4.0, 2.0, 4, 1)
     @test coordinates(m, [3, 9]) == stack([coordinates(m, 3), coordinates(m, 9)])
     @test coordinates(face(m, 2), [1, 3]) == coordinates(m, [2, 8])
+
+    # Same selectors for mesh and mesh entity
+    f = face(m, 2)
+    @test coordinates(f, :) == coordinates(f)
+    @test coordinates(f, 3, 1) == coordinates(m, 8, 1)
+    @test coordinates(f, [1, 3], 2) == coordinates(m, [2, 8], 2)
+    @test coordinates(f, :, 1) == coordinates(m, nodeindices(f), 1)
+    definegroup!(:g, m, 0, [1, 3, 8])
+    @test coordinates(f, :g) == coordinates(m, [3, 8])
+    @test coordinates(f, :g, 1) == coordinates(m, [3, 8], 1)
+    @test coordinates(node(m, 3), :, 1) == coordinates(m, [3], 1)
+    @test coordinates(m, :, :) == coordinates(m)
+    @test coordinates(m, 8, :) == coordinates(m, 8)
+    @test coordinates(f, :, :) == coordinates(f)
+    @test coordinates(f, [1, 3], :) == coordinates(f, [1, 3])
+
+    # Single coordinate
+    @test coordinates(f, 3, 1) == coordinates(node(f, 3), 1)
+    @test coordinates(m, 8, 2) == coordinates(node(m, 8), 2)
+
+    # Invalid selectors
+    @test_throws BoundsError coordinates(m, nnodes(m) + 1)
+    @test_throws BoundsError coordinates(f, 5)
+    @test_throws BoundsError coordinates(node(m, 8), 3)
 
 
     # -------------------------------------------------------------------------------------------------

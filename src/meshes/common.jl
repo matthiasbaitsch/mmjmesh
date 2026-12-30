@@ -38,6 +38,25 @@ end
 
 
 # -------------------------------------------------------------------------------------------------
+# Coordinates
+# -------------------------------------------------------------------------------------------------
+
+_nodecoordinates(m::Mesh) = m.geometry.points.coordinates
+_nodecoordinates(me::MeshEntity) = _nodecoordinates(me.mesh)
+
+_selectnodes(o::Union{Mesh,MeshEntity}, s) = nodeindices(o)[s]
+_selectnodes(m::Mesh, g::Symbol) = nodeindices(m, g)
+_selectnodes(me::MeshEntity, g::Symbol) = filter(∈(nodeindices(me.mesh, g)), nodeindices(me))
+
+coordinates(n::Node) = coordinates(n, :)
+coordinates(n::Node, c) = _nodecoordinates(n)[c, n.index]
+coordinates(o::Union{Mesh,MeshEntity}) = coordinates(o, :)
+coordinates(o::Union{Mesh,MeshEntity}, s) = coordinates(o, s, :)
+coordinates(o::Union{Mesh,MeshEntity}, s, c::Union{Integer,Colon}) =
+    _nodecoordinates(o)[c, _selectnodes(o, s)]
+
+
+# -------------------------------------------------------------------------------------------------
 # Iterate over all entities
 # -------------------------------------------------------------------------------------------------
 

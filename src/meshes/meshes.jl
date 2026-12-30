@@ -60,20 +60,6 @@ MMJMesh.gdim(::Mesh{DT,DG}) where {DT,DG} = DG
 
 
 # -------------------------------------------------------------------------------------------------
-# Coordinates
-# -------------------------------------------------------------------------------------------------
-
-MMJMesh.coordinates(m::Mesh) = m.geometry.points.coordinates[:, nodeindices(m)]
-MMJMesh.coordinates(m::Mesh, g::Symbol) = m.geometry.points.coordinates[:, nodeindices(m, g)]
-MMJMesh.coordinates(m::Mesh, index::Integer) = m.geometry.points.coordinates[:, index]
-MMJMesh.coordinates(m::Mesh, indices::IntegerVec) = m.geometry.points.coordinates[:, indices]
-MMJMesh.coordinates(m::Mesh, g::Symbol, c::Integer) = m.geometry.points.coordinates[c, nodeindices(m, g)]
-MMJMesh.coordinates(m::Mesh, index::Integer, c::Integer) = m.geometry.points.coordinates[c, index]
-MMJMesh.coordinates(m::Mesh, indices::IntegerVec, c::Integer) = m.geometry.points.coordinates[c, indices]
-MMJMesh.coordinates(m::Mesh, ::Colon, c::Integer) = m.geometry.points.coordinates[c, nodeindices(m)]
-
-
-# -------------------------------------------------------------------------------------------------
 # Indices
 # -------------------------------------------------------------------------------------------------
 

@@ -9,7 +9,7 @@ using MMJMesh.Topologies
 using MMJMesh.Geometries
 using MMJMesh.Mathematics
 
-import MMJMesh: coordinate, coordinates
+import MMJMesh: coordinates
 
 # Parts
 include("data.jl")
@@ -33,7 +33,7 @@ export Mesh
 export indices, nelements, element, elements, entity, entities
 
 ## meshentities.jl
-export MeshEntity, Node, Edge, Face, Solid, index, geometry, geometrytype, area
+export MeshEntity, Node, Edge, Face, Solid, index, geometry, geometrytype, area, center
 
 ## common.jl
 export nnodes, nedges, nfaces, nsolids

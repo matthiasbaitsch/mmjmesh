@@ -57,17 +57,10 @@ Base.show(io::IO, e::T) where {T<:MeshEntity{0}} =
 Base.show(io::IO, e::T) where {T<:MeshEntity} =
     print(io, "$(_mpname(T))($(id(e)))$(indices(e, 0))")
 
-# Coordinates
-coordinate(n::Node, c::Int) = n.mesh.geometry.points.coordinates[c, n.index]
-coordinates(n::Node) = n.mesh.geometry.points.coordinates[:, n.index]
-coordinates(me::MeshEntity) = me.mesh.geometry.points.coordinates[:, indices(me, 0)]
-coordinates(me::MeshEntity, i::Int) = me.mesh.geometry.points.coordinates[:, index(me, 0, i)]
-coordinates(me::MeshEntity, ii::AbstractVector{Int}) =
-    me.mesh.geometry.points.coordinates[:, indices(me, 0)[ii]]
-
 # Specialized functions
 Base.length(e::Edge{DG,2}) where {DG} = measure(geometry(e))
 area(f::Face{2}) = measure(geometry(f))
+Geometries.center(me::MeshEntity) = center(geometry(me))
 
 # Geometry
 geometry(node::Node{DG}) where {DG} = Point{DG}(coordinates(node))

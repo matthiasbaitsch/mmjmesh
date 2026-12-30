@@ -20,12 +20,12 @@ Box(r::DomainSets.Rectangle) = Box(DomainSets.leftendpoint(r), DomainSets.righte
 MMJMesh.gdim(::Type{<:Box{D}}) where {D} = D
 MMJMesh.pdim(::Type{<:Box{D}}) where {D} = D
 
-center(b::Box) = Point((coordinates(b.max) + coordinates(b.min)) / 2)
+center(b::Box) = (coordinates(b.max) + coordinates(b.min)) / 2
 diagonal(b::Box) = norm(b.max - b.min)
 sides(b::Box) = b.max - b.min
 
 parametrization(b::Box) =
-    AffineMapping(Diagonal(0.5 * sides(b)), coordinates(center(b)), IHat^pdim(b))
+    AffineMapping(Diagonal(0.5 * sides(b)), center(b), IHat^pdim(b))
 
 Base.minimum(b::Box) = b.min
 Base.maximum(b::Box) = b.max

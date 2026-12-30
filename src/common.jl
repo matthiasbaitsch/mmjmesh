@@ -25,18 +25,13 @@ Dimension of space object `o` is embedded in.
 function gdim end
 
 """
-    coordinate(o, i)
-
-Returns the `i`th coordinate of `o`.
-"""
-function coordinate end
-
-"""
     coordinates(o)
     coordinates(o, s)
     coordinates(o, s, c)
 
-Returns coordinates of `o`. For a mesh, `s` selects the nodes (an index, a vector of indices, a group name or `:` for all nodes) and `c` the component, e.g. `coordinates(m, :, 1)` for the x-coordinates of all nodes.
+Returns coordinates of `o`. For a mesh or a mesh entity, `s` selects the nodes (an index, a vector of indices, a group name or `:` for all nodes) and `c` the component (an index or `:` for all components), e.g. `coordinates(m, :, 1)` for the x-coordinates of all nodes. For a mesh entity, indices are local to the entity and a group name selects those nodes of the entity which belong to the group.
+
+For a node, `coordinates(node, c)` returns component `c`, e.g. `coordinates(node, 1)` for the x-coordinate.
 """
 function coordinates end
 
@@ -59,7 +54,7 @@ function mesh end
 
 export id
 export pdim, gdim
-export coordinate, coordinates
+export coordinates
 export dimension
 export mesh
 

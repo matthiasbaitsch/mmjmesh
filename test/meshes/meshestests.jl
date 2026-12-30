@@ -37,5 +37,7 @@
     @test coordinates(m, 2, 1) == coords[1, 2]
     @test coordinates(m, :g1) == coords[:, group(m, :n1)]
     @test coordinates(m, :, 1) == coords[1, :]
+    @test coordinates(m, :g1, 1) == coords[1, group(m, :n1)]
+    @test coordinates(m, [2, 4], 2) == coords[2, [2, 4]]
 
 end

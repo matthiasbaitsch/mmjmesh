@@ -129,15 +129,17 @@ For the nodes of a mesh, a list of mesh entities or a single mesh entity `m`, th
 
 -   `nodeindices(m)`: Indices of nodes
 
-exist. There are similar functions for edges, faces, solids and elements. In addition, the functions `length(edge)` and `area(face)` exist.
+exist. There are similar functions for edges, faces, solids and elements. In addition, the functions `length(edge)`, `area(face)` and `center(entity)` exist. The center is the mean of the node coordinates, which for general quadrilaterals is not the centroid.
 
-Coordinates of the mesh or mesh entities are accessed using
+Coordinates are accessed the same way for a mesh and for mesh entities. With `o` denoting a mesh or an entity such as an edge or a face, use
 
--   `coordinates(m)`: All node coordinates in a matrix
+-   `coordinates(o)`: Coordinates of all nodes in a matrix, one column per node
 
--   `coordinates(m, n)`: Coordinates of node `n`
+-   `coordinates(o, s)`: Coordinates of the nodes selected by `s`
 
--   `coordinates(m, indices)`: Coordinates of nodes with `indices`
+-   `coordinates(o, s, c)`: Component `c` of the nodes selected by `s`, `:` selects all components
+
+where `s` is a node index, a vector of indices, the name of a group or `:` for all nodes. For an entity, indices are local, so `coordinates(face, 3)` refers to the third node of the face, and a group name selects the nodes of the entity which belong to the group. A single node is special as there are no nodes to select from: `coordinates(node)` returns all components and `coordinates(node, c)` component `c`.
 
 Here is an example
 
@@ -145,20 +147,34 @@ Here is an example
 coords = [0.0 1.0 2.0 0.1 0.9 1.9; 0.0 0.1 0.0 0.9 1.0 0.9]
 elts = [[1, 2, 5, 4], [2, 3, 6], [2, 6, 5]]
 m = Mesh(coords, elts, 2)
-
 e = element(m, 2)
 gs = edges(m, [3, 4])
-println("Total node count: ", nnodes(m))
-println("      Total area: ", sum(area.(faces(m))))
-println("          Node 3: ", node(m, 3))
-println("          Edge 8: ", edge(m, 8))
-println("         Element: ", e)
-println(" Edge of element: ", edge(e, 2))
-println("    Node indices: ", indices(nodes(e)))
-println("     Coordinates: ", coordinates(e))
-println("     Coordinates: ", coordinates(e, 3))
-println("   Edges 3 and 4: ", gs)
-println("    Node indices: ", indices(nodes(gs)))
+
+println("  Total node count: ", nnodes(m))
+println("        Total area: ", sum(area.(faces(m))))
+println("            Node 3: ", node(m, 3))
+println("            Edge 8: ", edge(m, 8))
+println("           Element: ", e)
+println("   Edge of element: ", edge(e, 2))
+println(" Center of element: ", center(e))
+println("      Node indices: ", indices(nodes(e)))
+println("       Coordinates: ", coordinates(e))
+println("       Coordinates: ", coordinates(e, 3))
+println("     Edges 3 and 4: ", gs)
+println("      Node indices: ", indices(nodes(gs)))
+```
+
+Coordinates can be selected by node and component
+
+```{julia}
+println("      All nodes, x: ", coordinates(m, :, 1))
+println("  Nodes 2 and 4, y: ", coordinates(m, [2, 4], 2))
+println("     Element nodes: ", coordinates(e))
+println("  Element nodes, x: ", coordinates(e, :, 1))
+println("Third element node: ", coordinates(e, 3))
+println("             its x: ", coordinates(e, 3, 1))
+println(" Node 3 of mesh, x: ", coordinates(node(m, 3), 1))
+println("    On boundary, y: ", coordinates(e, :boundarynodes, 2))
 ```
 
 ### Iterate of entities

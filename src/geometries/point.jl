@@ -15,7 +15,7 @@ MMJMesh.pdim(::Type{<:Point}) = 0
 MMJMesh.gdim(::Type{<:Point{D}}) where {D} = D
 
 coordinates(p::Point) = p.coordinates
-center(p::Point) = p
+center(p::Point) = p.coordinates
 measure(::Point) = 0.0
 boundingbox(::Point) = nothing
 

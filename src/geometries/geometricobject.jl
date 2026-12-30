@@ -15,6 +15,11 @@ MMJMesh.gdim(o::GeometricObject) = gdim(typeof(o))
 MMJMesh.gdim(::Type{<:GeometricObject}) = @notimplemented
 MMJMesh.pdim(::Type{<:GeometricObject}) = @notimplemented
 
+"""
+    center(o)
+
+Center of the geometric object or mesh entity `o` as a vector. For a mesh entity and for a geometry interpolating points, this is the mean of the node coordinates. It coincides with the centroid for straight edges with equally spaced nodes, triangles and parallelograms, but in general not for other quadrilaterals.
+"""
 center(::GeometricObject) = @notimplemented
 measure(::GeometricObject) = @notimplemented
 boundingbox(::GeometricObject) = @notimplemented
