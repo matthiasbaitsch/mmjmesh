@@ -1,5 +1,5 @@
 """
-SeqIntSet(a::AbstractVector{Int}; sorted=false)
+    SeqIntSet(a::AbstractVector{Int}; sorted=false)
 
 Set of integers which handles sets containing sequences, for example ```{-100, -99, -98, … , 2, 3, 9, 10, 12, … , 98, 100}```, efficiently.
 """

@@ -80,14 +80,29 @@ function Base.show(io::IO, gc::GroupCollection)
     end
 end
 
+"""
+    names(gc::GroupCollection)
+
+Names of all groups in the collection including the predefined ones. Use [`groupnames`](@ref) for the groups of a mesh.
+"""
 names(gc::GroupCollection) = keys(gc.entries)
 ispredefined(gc::GroupCollection, key::Symbol) = haskey(gc.recipes, key)
 
+"""
+    addrecipe!(gc::GroupCollection, key::Symbol, recipe::Function)
+
+Predefine group `key`. The function `recipe` is called without arguments when the group is first accessed, see [`GroupCollection`](@ref).
+"""
 function addrecipe!(gc::GroupCollection, key::Symbol, recipe::Function)
     gc.recipes[key] = recipe
     gc.entries[key] = nothing
 end
 
+"""
+    clearcache!(gc::GroupCollection)
+
+Drop all predefined groups which have been generated so far. They are generated again on the next access, which is necessary after the mesh has been changed.
+"""
 function clearcache!(gc::GroupCollection)
     for key in keys(gc.recipes)
         gc.entries[key] = nothing

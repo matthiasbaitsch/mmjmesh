@@ -78,7 +78,7 @@ groupnames(e::MeshEntity{DT}) where {DT} = return sort!(
 """
     groupname(e)
 
-Returns the smallest group containing `e``.
+Returns the smallest group containing `e`.
 """
 groupname(e::MeshEntity) = groupnames(e) |> first
 
@@ -109,6 +109,17 @@ hasgroups(m::Mesh; d::Int=-1, predefined::Bool=false) =
     ngroups(m, d=d, predefined=predefined) > 0
 
 
+"""
+    group(m, name)
+
+Group `name` of mesh `m`. A group behaves like a vector of indices. User defined groups are created by [`definegroup!`](@ref), the following ones are predefined:
+
+- `:nodes`, `:edges`, `:faces`, `:solids`: All entities of the respective dimension
+
+- `:elements`: All entities of dimension `pdim(m)`
+
+- `:boundarynodes`, `:boundaryedges`, `:boundaryfaces`: Entities on the boundary. Available for meshes of dimension one and two, where `:boundaryfaces` is empty
+"""
 function group(m::Mesh, name::Symbol)
     # Hack to set group for recipes
     g = m.groups[name]

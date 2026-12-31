@@ -1,7 +1,7 @@
 """
     Point(x1, ..., xD)
 
-    p1 point in `D`-dimensional space. Based on `point.jl` from Meshes.jl.
+Point in `D`-dimensional space. Based on `point.jl` from Meshes.jl.
 """
 struct Point{D} <: GeometricObject{0,D}
     coordinates::SVector{D,Float64}

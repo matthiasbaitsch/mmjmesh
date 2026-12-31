@@ -21,7 +21,19 @@ MMJMesh.pdim(::Type{<:GeometricObject}) = @notimplemented
 Center of the geometric object or mesh entity `o` as a vector. For a mesh entity and for a geometry interpolating points, this is the mean of the node coordinates. It coincides with the centroid for straight edges with equally spaced nodes, triangles and parallelograms, but in general not for other quadrilaterals.
 """
 center(::GeometricObject) = @notimplemented
+
+"""
+    measure(o)
+
+Length, area or volume of the geometric object `o`, zero for a point. Implemented for points, boxes, and for straight line segments and polygons in two dimensional space given by `GeometricObjectI`. The area is negative if the points of the polygon are ordered clockwise.
+"""
 measure(::GeometricObject) = @notimplemented
+
+"""
+    boundingbox(g)
+
+Smallest [`Box`](@ref) which contains all points of the mesh geometry `g`. The bounding box of a [`Point`](@ref) is `nothing`, other geometric objects are not supported yet.
+"""
 boundingbox(::GeometricObject) = @notimplemented
 
 """

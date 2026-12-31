@@ -19,6 +19,14 @@ export meshpath
 # Interface
 # -------------------------------------------------------------------------------------------------
 
+"""
+    Mesh(filepath::String; verbosity=0)
+    Mesh(geo::String; verbosity=0)
+
+Read a mesh from a Gmsh mesh file (extension `.msh`) or generate it from a Gmsh input file (extension `.geo`). Any other string is taken as Gmsh input itself. The parameter `verbosity` is passed to Gmsh as `General.Verbosity`.
+
+Physical groups become groups of the mesh. For a physical curve `c`, the nodes on the curve are available as group `c0` in addition.
+"""
 function MMJMesh.Meshes.Mesh(filepath::String; verbosity=0)
     if endswith(filepath, ".msh")
         return _readmsh(filepath)

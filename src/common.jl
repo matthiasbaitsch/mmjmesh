@@ -63,13 +63,44 @@ export mesh
 # Common vector types
 # -------------------------------------------------------------------------------------------------
 
+"""
+Vector of real numbers.
+"""
 const RealVec = AbstractVector{<:Real}
+
+"""
+Matrix of real numbers.
+"""
 const RealMat = AbstractMatrix{<:Real}
+
+"""
+Vector or matrix of real numbers.
+"""
 const RealVecOrMat = Union{RealVec,RealMat}
+
+"""
+Vector of vectors of real numbers, e.g. a list of points.
+"""
 const RealVecVec = AbstractVector{<:AbstractVector{<:Real}}
+
+"""
+Vector of integers.
+"""
 const IntegerVec = AbstractVector{<:Integer}
+
+"""
+Matrix of integers.
+"""
 const IntegerMat = AbstractMatrix{<:Integer}
+
+"""
+Vector or matrix of integers.
+"""
 const IntegerVecOrMat = Union{IntegerVec,IntegerMat}
+
+"""
+Vector of vectors of integers, e.g. the node indices of several elements.
+"""
 const IntegerVecVec = AbstractVector{<:AbstractVector{<:Integer}}
 
 

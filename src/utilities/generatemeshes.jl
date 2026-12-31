@@ -5,7 +5,13 @@ _isscaling(m::AffineMapping) = m.A[1, 2] == 0 && m.A[2, 1] == 0
 """
     Meshtype
 
-Types of meshes on structured grids.
+Types of meshes on structured grids:
+
+- `QUADRANGLE`: One quadrilateral per cell
+
+- `TRIANGLE`: Two triangles per cell
+
+- `CRISSCROSS`: Four triangles per cell which meet at an additional node in the center
 """
 @enum Meshtype begin
     QUADRANGLE
@@ -19,6 +25,24 @@ end
     Mesh(I::Interval, n::Integer; gmap=identity)
     Mesh(l::Real, w::Real, nex::Integer, ney::Integer=-1; meshtype::Meshtype=QUADRANGLE, gmap=identity)
     Mesh(Ω::Rectangle, nex::Integer, ney::Integer=-1; meshtype::Meshtype=QUADRANGLE, gmap=identity)
+
+Generate a mesh
+
+- on interval `I` with `n` elements. The mesh is embedded in two dimensional space, by default on the x-axis.
+
+- on the rectangle `Ω` or the rectangle with length `l`, width `w` and one corner at the origin. The mesh is based on a grid of `nex` times `ney` cells, where `ney` is chosen such that the cells are nearly square if not specified. The parameter `meshtype` selects how cells are divided into elements, see [`Meshtype`](@ref). The nodes on the four sides are available as groups `:b1` to `:b4`, counterclockwise starting at the bottom.
+
+- of a predefined example. Currently there is `:quadtri`, one quadrilateral and two triangles.
+
+The function `gmap` maps grid points to node coordinates.
+
+# Examples
+
+```julia
+Mesh(0 .. 10, 20)
+Mesh(4.0, 2.0, 8, meshtype=TRIANGLE)
+Mesh((0 .. 4) × (0 .. 2), 8, 4)
+```
 """
 Meshes.Mesh(
     name::Symbol

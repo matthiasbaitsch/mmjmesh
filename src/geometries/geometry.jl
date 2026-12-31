@@ -6,7 +6,7 @@
     Geometry(d)
     Geometry(coordinates)
 
-    Geometry of a finite element mesh.
+Geometry of a finite element mesh.
 """
 struct Geometry{D}
     points::PointList

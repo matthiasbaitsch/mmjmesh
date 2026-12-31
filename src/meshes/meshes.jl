@@ -71,6 +71,20 @@ function index(m::Mesh, pdim::Integer, predicate)
     return -1
 end
 
+"""
+    indices(o)
+    indices(o, pdim)
+    indices(m, pdim, predicate)
+    indices(m, pdim, name; select)
+
+Indices of the entities in a group or a list of mesh entities `o`. With `pdim`, indices of the entities of this dimension which belong to `o`, where `o` can also be a mesh or a mesh entity.
+
+For a mesh `m`, entities can be selected by
+
+- a `predicate` which maps an entity to a number, or to `NaN` if the entity is not selected, see [`on`](@ref). The indices are sorted by this number, for instance along a line.
+
+- the `name` of a group. If the group contains entities of another dimension, `select` decides which entities are taken: with `any`, one connected entity in the group is sufficient, with `all`, all connected entities have to be in the group. The default is `any` if the entities in the group are of higher dimension and `all` otherwise.
+"""
 indices(m::Mesh, pdim::Int) = 1:nentities(m, pdim)
 
 function indices(m::Mesh, pdim::Integer, predicate)
@@ -103,6 +117,13 @@ end
 # -------------------------------------------------------------------------------------------------
 
 nentities(m::Mesh, dim::Int) = Topologies.nentities(m.topology, dim, true)
+
+"""
+    entity(m, pdim, i)
+    entity(e, pdim, i)
+
+Entity `i` of parametric dimension `pdim` of mesh `m`. For a mesh entity `e`, the `i`-th entity of this dimension connected to `e`. The functions [`node`](@ref), [`edge`](@ref), [`face`](@ref) and [`solid`](@ref) are more convenient if the dimension is known.
+"""
 entity(m::Mesh, pdim::Int, idx::Int) = MeshEntity(m, pdim, idx, geometrytype(m, pdim))
 entities(m::Mesh, pdim::Integer) = entities(m, pdim, indices(m, pdim))
 entities(m::Mesh, pdim::Integer, indices::IntegerVec) = MeshEntityList{pdim}(m, indices)
@@ -116,8 +137,25 @@ entities(m::Mesh, groupname::Symbol) = entities(group(m, groupname))
 # Elements for convenience
 # -------------------------------------------------------------------------------------------------
 
+"""
+    nelements(m)
+
+Number of elements of mesh `m`, that is, of entities of dimension `pdim(m)`.
+"""
 nelements(m::Mesh{DT}) where {DT} = nentities(m, DT)
+
+"""
+    element(m, i)
+
+Element `i` of mesh `m`.
+"""
 element(m::Mesh{DT}, index::Int) where {DT} = entity(m, DT, index)
+
+"""
+    elements(m)
+
+All elements of mesh `m`, that is, all entities of dimension `pdim(m)`.
+"""
 elements(m::Mesh{DT}) where {DT} = entities(m, DT)
 
 

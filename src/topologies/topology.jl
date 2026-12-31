@@ -67,6 +67,12 @@ function Topology(d::Int, nn::Int)
 end
 
 MMJMesh.dimension(::Topology{D}) where {D} = D
+
+"""
+    isanonymous(t::Topology, d::Int)
+
+Tests if the entities of dimension `d` are anonymous, that is, have not been specified explicitly and do not have IDs.
+"""
 isanonymous(t::Topology, d::Int) = !haskey(t.entities, d)
 MMJMesh.id(t::Topology, d::Int, index::Int) =
     haskey(t.entities, d) ? t.entities[d][index] : index
@@ -76,6 +82,11 @@ MMJMesh.id(t::Topology, d::Int, index::Int) =
 # Entities
 # -------------------------------------------------------------------------------------------------
 
+"""
+    nentities(t::Topology, d::Int, anonymous::Bool=true)
+
+Number of entities of dimension `d`. Anonymous entities are generated if necessary and counted unless `anonymous` is `false`.
+"""
 function nentities(t::Topology{D}, d::Int, anonymous::Bool=true) where {D}
     if d <= D
         if haskey(t.entities, d)
@@ -91,6 +102,12 @@ function nentities(t::Topology{D}, d::Int, anonymous::Bool=true) where {D}
 end
 
 entities(t::Topology, dim::Int) = t.entities[dim]
+
+"""
+    entity(t::Topology, d::Int, idx::Int)
+
+ID of the entity of dimension `d` at index `idx`. The entities must not be anonymous.
+"""
 entity(t::Topology, dim::Int, idx::Int) = t.entities[dim][idx]
 
 

@@ -22,7 +22,19 @@ MMJMesh.pdim(::Type{<:Box{D}}) where {D} = D
 
 center(b::Box) = (coordinates(b.max) + coordinates(b.min)) / 2
 measure(b::Box) = prod(sides(b))
+
+"""
+    diagonal(b::Box)
+
+Length of the diagonal of box `b`.
+"""
 diagonal(b::Box) = norm(b.max - b.min)
+
+"""
+    sides(b::Box)
+
+Vector of side lengths of box `b`.
+"""
 sides(b::Box) = b.max - b.min
 
 parametrization(b::Box) =
