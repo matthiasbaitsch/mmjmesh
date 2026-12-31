@@ -12,6 +12,10 @@
     @test p1 ∈ b
     @test p2 ∈ b
 
+    # Measure
+    @test measure(b) == 6
+    @test measure(Box([1, 2, 3], [2, 4, 6])) == 6
+
     # Parametrization 2D
     phi = parametrization(Box([1, 2], [5, 7]))
     @test phi(-1, -1) == [1, 2]

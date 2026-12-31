@@ -32,6 +32,10 @@
     # Test hasdata(...)
     @test hasdata(edge(m, 1), :foo)
     @test !hasdata(edge(m, 1), :baz)
+    @test hasdata(m, :foo)
+    @test !hasdata(m, :baz)
+    @test hasdata(group(m, :bar), :foo)
+    @test !hasdata(group(m, :bar), :baz)
 
     # Test reassign data
     setdata!(m, :foo, 2)

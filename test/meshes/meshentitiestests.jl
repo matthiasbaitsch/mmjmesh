@@ -217,4 +217,13 @@
     f = face(m, 3)
     @test sum(index(e) for e = entities(f)) == sum(nodeindices(f)) + sum(edgeindices(f)) + 3
 
+
+    # -------------------------------------------------------------------------------------------------
+    # Area of faces represented by a box
+    # -------------------------------------------------------------------------------------------------
+
+    @test geometrytype(f) == Box
+    @test area(f) ≈ 1
+    @test sum(area.(faces(m))) ≈ 8
+
 end

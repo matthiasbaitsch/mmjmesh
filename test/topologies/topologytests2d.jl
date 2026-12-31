@@ -4,7 +4,7 @@
 
     using MMJMesh
     using MMJMesh.Topologies
-    using MMJMesh.Topologies: entities, length
+    using MMJMesh.Topologies: entities, entity, length
 
     """
     Test topology

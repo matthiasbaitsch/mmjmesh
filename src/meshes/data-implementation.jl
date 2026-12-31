@@ -31,7 +31,9 @@ data(m::Mesh, id::Symbol) = m.data.meshdata[id]
 
 data(g::Group, id::Symbol) = g.mesh.data.groupdata[Pair(id, name(g))]
 
-hasdata(o, id::Symbol) = !isnothing(data(o, id))
+hasdata(m::Mesh, id::Symbol) = haskey(m.data.meshdata, id)
+hasdata(g::Group, id::Symbol) = haskey(g.mesh.data.groupdata, Pair(id, name(g)))
+hasdata(e::MeshEntity, id::Symbol) = !isnothing(data(e, id))
 
 
 _retrieve_entitydata(::MeshEntity, v) = v
