@@ -9,6 +9,9 @@ permissions:
   actions: write
   contents: read
 
+env:
+  JULIA_CPU_TARGET: generic # Runners have different CPUs, makes sure that precompiled packages from the cache can be used
+
 jobs:
 
   build-test:
