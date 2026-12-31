@@ -5,6 +5,7 @@ on:
     branches: main
 
 permissions:
+  actions: write
   contents: read
   pages: write
   id-token: write
@@ -18,13 +19,13 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
       - name: Set up Julia
-        uses: julia-actions/setup-julia@v2
+        uses: julia-actions/setup-julia@v3
       - name: Set up X11
         run: sudo apt-get update && sudo apt-get install -y xorg-dev mesa-utils xvfb libgl1 freeglut3-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev xsettingsd x11-xserver-utils
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Cache Julia packages
-        uses: julia-actions/cache@v1
+        uses: julia-actions/cache@v3
       - name: Build
         uses: julia-actions/julia-buildpkg@v1
       - name: Test
@@ -36,7 +37,7 @@ jobs:
       - name: Generate apidoc
         run: cd doc/apidoc && julia --project make.jl
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'doc/build'
 
@@ -47,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:    
     - name: Setup Pages
-      uses: actions/configure-pages@v5
+      uses: actions/configure-pages@v6
     - name: Deploy to GitHub Pages
       id: deployment
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
