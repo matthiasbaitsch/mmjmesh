@@ -3,12 +3,11 @@ name: Build, test and deploy
 on:
   push:
     branches: main
+  pull_request:
 
 permissions:
   actions: write
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
 
@@ -37,12 +36,18 @@ jobs:
       - name: Generate apidoc
         run: cd doc/apidoc && julia --project make.jl
       - name: Upload artifact
+        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v5
         with:
           path: 'doc/build'
 
   deploy:
     needs: build-test
+    if: github.event_name == 'push'
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
     runs-on: ubuntu-latest
